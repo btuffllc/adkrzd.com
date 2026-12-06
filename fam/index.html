@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Fina &amp; Latour Family</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="gate" class="gate" aria-labelledby="gate-title">
+  <form id="gate-form" class="gate-card" autocomplete="off">
+    <p class="eyebrow">Private, for family</p>
+    <h1 id="gate-title">The Fina &amp; Latour Family</h1>
+    <p class="gate-sub">Saranac Lake, Sala Consilina, Alburgh and every place between.</p>
+    <label for="pw">Family password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button type="submit" id="unlock">Open the tree</button>
+    <p id="gate-msg" class="gate-msg" role="status" aria-live="polite"></p>
+  </form>
+</main>
+
+<div id="app" class="app" hidden>
+  <header class="bar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">F&amp;L</span><span class="brand-name">Fina &amp; Latour</span></div>
+    <div class="search" role="search">
+      <label for="q" class="sr-only">Search people</label>
+      <input id="q" type="search" placeholder="Search a name or year" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
+      <ul id="q-list" class="q-list" role="listbox" hidden></ul>
+    </div>
+    <div class="bar-actions">
+      <button id="btn-view" class="ghost" aria-expanded="false" aria-controls="options">View</button>
+      <button id="btn-lock" class="ghost" title="Lock the tree">Lock</button>
+    </div>
+  </header>
+
+  <aside id="options" class="options" hidden aria-label="View options">
+    <h2>View</h2>
+    <fieldset><legend>Layout</legend>
+      <label><input type="radio" name="layout" value="vertical" checked> Top-down tree</label>
+      <label><input type="radio" name="layout" value="horizontal"> Side-to-side tree</label>
+      <label><input type="radio" name="layout" value="fan"> Fan chart</label>
+    </fieldset>
+    <fieldset><legend>Centered on</legend>
+      <div class="root-pick"><span id="root-name"></span> <button id="root-me" class="link">Back to Brian</button></div>
+      <p class="hint">Search a name, then use "Center tree here" on their card.</p>
+    </fieldset>
+    <fieldset><legend>Generations</legend>
+      <label class="range">Ancestors <input id="g-up" type="range" min="1" max="8" value="4"><output id="g-up-o">4</output></label>
+      <label class="range">Descendants <input id="g-down" type="range" min="0" max="5" value="2"><output id="g-down-o">2</output></label>
+    </fieldset>
+    <fieldset><legend>Family</legend>
+      <label><input type="radio" name="branch" value="both" checked> Fina and Latour</label>
+      <label><input type="radio" name="branch" value="fina"> Fina side</label>
+      <label><input type="radio" name="branch" value="latour"> Latour side</label>
+    </fieldset>
+    <fieldset><legend>Show on cards</legend>
+      <label><input type="checkbox" id="t-dates" checked> Dates</label>
+      <label><input type="checkbox" id="t-places" checked> Places</label>
+      <label><input type="checkbox" id="t-photos" checked> Photos</label>
+      <label><input type="checkbox" id="t-badges" checked> Photo and disputed badges</label>
+      <label><input type="checkbox" id="t-living" checked> Living relatives</label>
+    </fieldset>
+    <button id="btn-close-options" class="ghost wide">Done</button>
+  </aside>
+
+  <section id="stage" class="stage" tabindex="0" aria-label="Family tree. Arrow keys pan, plus and minus zoom.">
+    <div id="world" class="world"><svg id="links" class="links" aria-hidden="true"></svg><div id="cards"></div></div>
+  </section>
+  <div class="zoom" role="group" aria-label="Zoom">
+    <button id="z-in" aria-label="Zoom in">+</button><button id="z-out" aria-label="Zoom out">&minus;</button><button id="z-fit" aria-label="Fit tree to screen">Fit</button>
+  </div>
+  <div id="pop" class="pop" hidden></div>
+  <aside id="detail" class="detail" hidden aria-live="polite"></aside>
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo"></div>
+  <p class="legend" id="legend"></p>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>
